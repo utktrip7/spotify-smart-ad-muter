@@ -1,17 +1,28 @@
-from pycaw.pycaw import AudioUtilities
+from typing import Optional
+
+from pycaw.pycaw import AudioUtilities, IAudioMeterInformation
 
 
-def _spotify_volume_controls():
-    controls = []
+def _spotify_sessions():
+    sessions = []
     for session in AudioUtilities.GetAllSessions():
         process = session.Process
         if process and process.name().lower() == "spotify.exe":
-            controls.append(session.SimpleAudioVolume)
-    return controls
+            sessions.append(session)
+    return sessions
 
 
 def set_spotify_mute(muted: bool) -> bool:
-    controls = _spotify_volume_controls()
-    for control in controls:
-        control.SetMute(1 if muted else 0, None)
-    return len(controls) > 0
+    sessions = _spotify_sessions()
+    for session in sessions:
+        session.SimpleAudioVolume.SetMute(1 if muted else 0, None)
+    return len(sessions) > 0
+
+
+def get_spotify_peak() -> Optional[float]:
+    peak = None
+    for session in _spotify_sessions():
+        meter = session._ctl.QueryInterface(IAudioMeterInformation)
+        value = meter.GetPeakValue()
+        peak = value if peak is None else max(peak, value)
+    return peak
