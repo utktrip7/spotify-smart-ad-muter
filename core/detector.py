@@ -32,13 +32,13 @@ def detect_state(signals: Signals) -> PlaybackState:
             return PlaybackState.AD
         return PlaybackState.PAUSED
 
-    if " - " in title:
-        if signals.audio_playing:
-            return PlaybackState.MUSIC
+    if not signals.audio_playing:
         return PlaybackState.PAUSED
 
-    return PlaybackState.UNKNOWN
+    if " - " in title:
+        return PlaybackState.MUSIC
 
+    return PlaybackState.AD
 
 def test_song_title_with_silence_is_paused():
     result = detect_state(Signals("Kesariya - Arijit Singh", False))
