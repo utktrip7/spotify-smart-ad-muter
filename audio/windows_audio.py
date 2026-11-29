@@ -26,3 +26,11 @@ def get_spotify_peak() -> Optional[float]:
         value = meter.GetPeakValue()
         peak = value if peak is None else max(peak, value)
     return peak
+
+
+AUDIBLE_THRESHOLD = 0.01
+
+
+def is_spotify_audible() -> bool:
+    peak = get_spotify_peak()
+    return peak is not None and peak > AUDIBLE_THRESHOLD
