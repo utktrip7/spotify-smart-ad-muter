@@ -14,3 +14,23 @@ def test_generic_title_with_silence_is_paused():
 def test_song_title_with_sound_is_music():
     result = detect_state(Signals("Kesariya - Arijit Singh", True))
     assert result == PlaybackState.MUSIC
+
+
+def test_song_title_with_silence_is_paused():
+    result = detect_state(Signals("Kesariya - Arijit Singh", False))
+    assert result == PlaybackState.PAUSED
+
+
+def test_no_title_is_unknown():
+    result = detect_state(Signals(None, False))
+    assert result == PlaybackState.UNKNOWN
+
+
+def test_weird_title_is_unknown():
+    result = detect_state(Signals("Some random window", True))
+    assert result == PlaybackState.UNKNOWN
+
+
+def test_title_ignores_capitals_and_spaces():
+    result = detect_state(Signals("  ADVERTISEMENT  ", True))
+    assert result == PlaybackState.AD
