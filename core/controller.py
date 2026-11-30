@@ -29,3 +29,7 @@ class MuteController:
             self._we_muted = False
             return Action.UNMUTE
         return Action.NONE
+
+    @property
+    def we_muted(self) -> bool:
+        return self._we_muted
