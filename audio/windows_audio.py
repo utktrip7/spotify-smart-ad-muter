@@ -1,3 +1,4 @@
+import time
 from typing import Optional
 
 from pycaw.pycaw import AudioUtilities, IAudioMeterInformation
@@ -19,13 +20,29 @@ def set_spotify_mute(muted: bool) -> bool:
     return len(sessions) > 0
 
 
+_cached_meters = []
+_last_refresh = 0.0
+
+
+def _refresh_meters() -> None:
+    global _cached_meters, _last_refresh
+    _cached_meters = [
+        session._ctl.QueryInterface(IAudioMeterInformation)
+        for session in _spotify_sessions()
+    ]
+    _last_refresh = time.monotonic()
+
+
 def get_spotify_peak() -> Optional[float]:
-    peak = None
-    for session in _spotify_sessions():
-        meter = session._ctl.QueryInterface(IAudioMeterInformation)
-        value = meter.GetPeakValue()
-        peak = value if peak is None else max(peak, value)
-    return peak
+    wait = 5.0 if _cached_meters else 1.0
+    if time.monotonic() - _last_refresh > wait:
+        _refresh_meters()
+    try:
+        values = [meter.GetPeakValue() for meter in _cached_meters]
+    except Exception:
+        _refresh_meters()
+        return None
+    return max(values) if values else None
 
 
 AUDIBLE_THRESHOLD = 0.01
