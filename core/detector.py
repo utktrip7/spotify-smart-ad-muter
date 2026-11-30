@@ -7,6 +7,7 @@ class PlaybackState(Enum):
     MUSIC = "music"
     AD = "ad"
     PAUSED = "paused"
+    LOADING = "loading"
     UNKNOWN = "unknown"
 
 
@@ -29,7 +30,7 @@ def detect_state(signals: Signals) -> PlaybackState:
 
     if clean in GENERIC_TITLES:
         if signals.audio_playing:
-            return PlaybackState.AD
+            return PlaybackState.LOADING
         return PlaybackState.PAUSED
 
     if not signals.audio_playing:

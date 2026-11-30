@@ -36,3 +36,8 @@ def test_spotify_closed_while_muted_unmutes():
     controller = MuteController(ad_confirm_count=1)
     controller.update(AD)
     assert controller.update(UNKNOWN) == Action.UNMUTE
+
+
+def test_loading_never_mutes():
+    controller = MuteController(ad_confirm_count=1)
+    assert controller.update(PlaybackState.LOADING) == Action.NONE
