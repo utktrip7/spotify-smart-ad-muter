@@ -1,3 +1,4 @@
+import subprocess
 import sys
 import winreg
 from pathlib import Path
@@ -40,3 +41,15 @@ def is_autostart_enabled() -> bool:
             return True
     except FileNotFoundError:
         return False
+
+
+def start_background() -> None:
+    flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    subprocess.Popen(
+        build_launch_command(),
+        creationflags=flags,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        close_fds=True,
+    )
