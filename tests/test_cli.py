@@ -29,3 +29,17 @@ def test_help_lists_all_commands():
     assert result.exit_code == 0
     for name in ("pause", "resume", "run", "install", "uninstall"):
         assert name in result.output
+
+
+def test_status_running(monkeypatch):
+    monkeypatch.setattr(commands, "send_command", lambda word: "running")
+    result = CliRunner().invoke(commands.cli, ["status"])
+    assert result.exit_code == 0
+    assert "running" in result.output
+
+
+def test_status_when_not_running(monkeypatch):
+    monkeypatch.setattr(commands, "send_command", lambda word: None)
+    result = CliRunner().invoke(commands.cli, ["status"])
+    assert result.exit_code == 1
+    assert "not running" in result.output

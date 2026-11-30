@@ -31,6 +31,16 @@ def resume() -> None:
 
 
 @cli.command()
+def status() -> None:
+    """Show if the muter is running or paused."""
+    reply = send_command("status")
+    if reply is None:
+        click.echo("Muter is not running.")
+        sys.exit(1)
+    click.echo(f"Muter is {reply}.")
+
+
+@cli.command()
 def run() -> None:
     """Run the muter in this window."""
     from background.runner import run_muter
