@@ -36,3 +36,26 @@ def run() -> None:
     from background.runner import run_muter
 
     sys.exit(run_muter())
+
+
+@cli.command()
+def install() -> None:
+    """Start the muter now and on every Windows login."""
+    from platform_win.windows_startup import enable_autostart, start_background
+
+    enable_autostart()
+    if send_command("status") is None:
+        start_background()
+        click.echo("Installed. Muter started in the background.")
+    else:
+        click.echo("Installed. Muter is already running.")
+
+
+@cli.command()
+def uninstall() -> None:
+    """Stop the muter and remove auto-start."""
+    from platform_win.windows_startup import disable_autostart
+
+    send_command("stop")
+    disable_autostart()
+    click.echo("Uninstalled. Muter stopped and auto-start removed.")

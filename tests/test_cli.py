@@ -27,5 +27,5 @@ def test_pause_when_muter_not_running(monkeypatch):
 def test_help_lists_all_commands():
     result = CliRunner().invoke(commands.cli, ["--help"])
     assert result.exit_code == 0
-    for name in ("pause", "resume", "run"):
+    for name in ("pause", "resume", "run", "install", "uninstall"):
         assert name in result.output
