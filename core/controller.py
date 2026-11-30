@@ -15,6 +15,10 @@ class MuteController:
         self._ad_streak = 0
         self._we_muted = False
 
+    def reset(self) -> None:
+        self._ad_streak = 0
+        self._we_muted = False
+
     def update(self, state: PlaybackState) -> Action:
         if state == PlaybackState.AD:
             self._ad_streak += 1
