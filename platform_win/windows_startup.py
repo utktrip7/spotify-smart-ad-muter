@@ -9,7 +9,8 @@ APP_NAME = "SpotifyAdMuter"
 
 def build_launch_command() -> str:
     if getattr(sys, "frozen", False):
-        return f'"{sys.executable}" run'
+        bg = Path(sys.executable).with_name("spotify-ad-muter-bg.exe")
+        return f'"{bg}"'
     pythonw = Path(sys.executable).with_name("pythonw.exe")
     main_py = Path(__file__).resolve().parent.parent / "main.py"
     return f'"{pythonw}" "{main_py}" run'
