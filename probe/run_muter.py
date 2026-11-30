@@ -5,7 +5,7 @@ from core.spotify_monitor import SpotifyMonitor
 from platform_win.windows_window import get_spotify_title
 
 monitor = SpotifyMonitor(get_spotify_title, is_spotify_audible)
-controller = MuteController(ad_confirm_count=2)
+controller = MuteController(ad_confirm_count=1)
 
 print("Ad muter running. Press Ctrl+C to stop.")
-run_loop(monitor, controller, set_spotify_mute, interval=0.5)
+run_loop(monitor, controller, set_spotify_mute, interval=0.25)
