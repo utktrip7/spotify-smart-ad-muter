@@ -1,14 +1,15 @@
 import time
 
 from audio.windows_audio import is_spotify_audible
-from core.spotify_monitor import SpotifyMonitor
 from platform_win.windows_window import get_spotify_title
 
-monitor = SpotifyMonitor(get_spotify_title, is_spotify_audible)
 
-start = time.perf_counter()
-for _ in range(20):
-    monitor.read_signals()
-elapsed = time.perf_counter() - start
+def average_ms(function, runs=20):
+    start = time.perf_counter()
+    for _ in range(runs):
+        function()
+    return (time.perf_counter() - start) / runs * 1000
 
-print(f"Average per check: {elapsed / 20 * 1000:.1f} ms")
+
+print(f"Title check: {average_ms(get_spotify_title):.1f} ms")
+print(f"Sound check: {average_ms(is_spotify_audible):.1f} ms")
